@@ -85,7 +85,7 @@ export function barras(itens, fmt, teto = 0, folga = 0) {
 }
 
 /* tabela com ordenação, páginas e Excel */
-export function tabela(el, { cols: todas, rows, total, ordem, arquivo, grupos, vazio = 'Nenhum item atende aos filtros. Limpe um filtro para ver mais.', titulo, sub, cls = '', pag = 50 }) {
+export function tabela(el, { cols: todas, rows, total, ordem, arquivo, grupos, vazio = 'Nenhum item atende aos filtros. Limpe um filtro para ver mais.', titulo, sub, legenda = '', cls = '', pag = 50 }) {
   const cols = todas.filter(c => !c.soXl); // colunas soXl só saem no Excel
   let k = ordem?.[0], dir = ordem?.[1] ?? -1, p = 0, lista = rows;
   const val = (c, r) => c.val ? c.val(r) : r[c.k];
@@ -96,7 +96,7 @@ export function tabela(el, { cols: todas, rows, total, ordem, arquivo, grupos, v
   const cel = (c, r, i) => `<td class="${c.t ? 't' : ''} ${c.cls || ''} ${c.hl || ''} ${c.cor ? cor(c.cor === 1 ? val(c, r) : c.cor(r)) : ''} ${c.gl ? 'gl' : ''}"${c.cls === 'desc' ? ` title="${esc(val(c, r))}"` : ''}>${c.html ? c.html(r, i) : esc(c.f === rsF ? rsF(val(c, r)) : c.f ? String(c.f(val(c, r))).replace('R$\u00a0', '') : val(c, r))}</td>`;
   const pinta = () => {
     const n = Math.max(1, Math.ceil(lista.length / pag)), ini = p * pag, foco = document.activeElement?.dataset?.s;
-    el.innerHTML = `<div class="head"><div>${titulo ? `<h2>${titulo}</h2>` : ''}<p>${sub ? sub + ' ' : ''}Valores em reais (R$).</p></div>${rows.length ? '<button type="button" data-xl>Exportar para Excel</button>' : ''}</div>` + (!rows.length ? `<p class="vazio">${vazio}</p>` :
+    el.innerHTML = `<div class="head"><div>${titulo ? `<h2>${titulo}</h2>` : ''}<p>${sub ? sub + ' ' : ''}Valores em reais (R$).</p></div>${rows.length ? '<button type="button" data-xl>Exportar para Excel</button>' : ''}</div>${rows.length ? legenda : ''}` + (!rows.length ? `<p class="vazio">${vazio}</p>` :
       `<div class="scroll" tabindex="0" role="region" aria-label="${titulo || 'Tabela'}"><table class="${cls}"><thead>${grupos ? `<tr class="g">${grupos.map(g => `<th colspan="${g[1]}">${g[0]}</th>`).join('')}</tr>` : ''}<tr>${cols.map(c => `<th class="${c.t ? 't' : ''} ${c.cls?.includes('name') ? 'name' : ''} ${c.gl ? 'gl' : ''} ${c.hl || ''}" ${c.k === k ? `aria-sort="${dir < 0 ? 'descending' : 'ascending'}"` : ''}><button type="button" data-s="${c.k}">${c.l}</button></th>`).join('')}</tr></thead><tbody>${lista.slice(ini, ini + pag).map((r, i) => `<tr>${cols.map(c => cel(c, r, ini + i)).join('')}</tr>`).join('')}${total ? `<tr class="tot">${cols.map(c => cel(c, total, -1)).join('')}</tr>` : ''}</tbody></table></div>
       ${n > 1 ? `<div class="pager"><button type="button" data-p="-1" ${p ? '' : 'disabled'}>Anterior</button><span>${int(ini + 1)} a ${int(Math.min(lista.length, ini + pag))} de ${int(lista.length)}</span><button type="button" data-p="1" ${p < n - 1 ? '' : 'disabled'}>Próxima</button></div>` : ''}`);
     if (foco) $(`[data-s="${foco}"]`, el)?.focus();
