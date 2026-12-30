@@ -23,6 +23,8 @@ jobs:
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Preparar artefato do site
         uses: actions/upload-pages-artifact@v3
