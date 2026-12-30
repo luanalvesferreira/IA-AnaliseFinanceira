@@ -1,6 +1,8 @@
 # IA-AnaliseFinanceira
 
-Bases mensais e painel Análise Financeira (módulos Mix e Custos). O repositório tem custos e preços internos, por isso deve continuar **privado**.
+Bases mensais e painel Análise Financeira (módulos Mix e Custos). O painel fica em https://luanalvesferreira.github.io/IA-AnaliseFinanceira/
+
+O repositório e o painel são públicos, com autorização da empresa. Tudo o que entra aqui fica visível para qualquer pessoa.
 
 ## Onde fica cada coisa
 
@@ -20,7 +22,7 @@ Bases mensais e painel Análise Financeira (módulos Mix e Custos). O repositór
    - `5.1 CUSTOS DAF - L14B - 12 DEZEMBRO - 2026.xlsx`
    - `4.1. PREÇOS (Extração FULL) - L14B - 12 DEZEMBRO - 2026.xlsx`
 2. Coloque cada arquivo na pasta dele, dentro do ano. Em 2027, crie a pasta `2027`.
-3. Envie para a branch `main`. A atualização roda sozinha em poucos minutos (aba **Actions**).
+3. Envie para a branch `main`. A atualização roda sozinha em poucos minutos (aba **Actions**): primeiro recria os dados, depois publica o painel.
 4. Abra o `CONFERENCIA.md` e confira os totais do mês.
 
 **Limite de tamanho:** pelo site do GitHub, cada arquivo pode ter até 25 MB. A planilha de PREÇOS passa disso (cerca de 40 MB). Envie pelo [GitHub Desktop](https://desktop.github.com), que aceita até 100 MB, ou salve uma cópia só com as colunas `Mat`, `Desc. Mat` e `CstME`.

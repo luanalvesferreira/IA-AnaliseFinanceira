@@ -3,6 +3,11 @@ name: Publicar painel no GitHub Pages
 on:
   push:
     branches: [main]
+  # Quando uma base nova entra, publica de novo depois que os dados do painel foram recriados
+  workflow_run:
+    workflows: ['Atualizar dados do painel']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,10 +21,13 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configurar Pages
         uses: actions/configure-pages@v5

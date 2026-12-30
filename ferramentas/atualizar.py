@@ -205,6 +205,7 @@ def main():
     shutil.rmtree(tmp)
     br = lambda v, c=0: f'{v:,.{c}f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
     t = ['# Conferência da última atualização', '', 'Gerado por `ferramentas/atualizar.py`. Não edite à mão.', '',
+         f'Mix: {rotulo(ids[0])} a {rotulo(ids[-1])}. Custos: {rotulo(com_custo[0])} a {rotulo(com_custo[-1])}.', '',
          '| Mês | PNs | Faturamento | Itens críticos | Impacto em Custos | Sem custo ou estima |', '|---|--:|--:|--:|--:|--:|']
     t += [f'| {m} | {br(q)} | R$ {br(f, 2)} | {br(c)} | {"sem planilhas" if imp is None else "R$ " + br(imp, 2)} | {"" if sem is None else br(sem)} |' for m, q, f, c, imp, sem in rel]
     t += ['', '## Avisos', '', *([f'- {a}' for a in avisos] or ['Nenhum aviso.']), '']
