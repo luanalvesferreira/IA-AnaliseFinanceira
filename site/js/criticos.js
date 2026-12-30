@@ -1,7 +1,7 @@
 // Histórico de Críticos: o que aconteceu depois com cada item que ficou crítico.
 import { R, mixMes, carregar } from './dados.js';
 import { S } from './estado.js';
-import { $, esc, int, pct, rs2, rsC, rsF, soma, mesLongo, filtros, figs, tabela } from './ui.js';
+import { $, esc, int, pct, rsC, rsF, soma, mesLongo, filtros, figs, tabela } from './ui.js';
 import { ids, busca, irPn, pnCol, fam, nomeMeses, cFam, cBus, opM, conferir, VALIDA } from './mix.js';
 
 export const SIT = {
@@ -59,8 +59,8 @@ export async function criticos(hero, el, vivo) {
     $('#k', el).innerHTML = figs([['Críticos no recorte', int(n), `perda de ${p(noMes)}`], ['Resolvidos', int(ok.length), `tinham perda de ${p(ok)}`, ok.length ? 'good' : ''], ['Continuam críticos', int(ab.length), `tinham perda de ${p(ab)}`, ab.length ? 'bad' : ''], ['Falta conferir', int(sv.length), 'sem venda depois ou custo baixo demais'], ...(es.length ? [['Aguardando próximo mês', int(es.length), `perda de ${p(es)}`]] : [])]);
     grafico($('#g', el), base);
     tabela($('#t', el), { titulo: 'Item por item', sub: 'Compara o mês em que o item ficou crítico com a situação mais recente.', arquivo: 'historico-de-criticos', cls: 'hist', rows: r, ordem: ['perda', -1], grupos: [['', 2], ['Quando ficou crítico', 4], ['Conferência depois', 4], ['', 2]],
-      cols: [pnCol, fam, { k: 'mi', l: 'Mês', t: 1, gl: 1, html: r => r.mes, xl: r => r.mes }, { k: 'c1', l: 'Custo\nunitário', f: rs2 }, { k: 'preco', l: 'Preço\nunitário', f: rs2 }, { k: 'perda', l: 'Perda', f: rsF, cls: 'bg-b' },
-        { k: 'sit', l: 'Situação', t: 1, gl: 1, val: r => SIT[r.sit][0], html: r => `<span class="nivel ${SIT[r.sit][2]}">${SIT[r.sit][0]}</span>` }, { k: 'dm', l: 'Mês', t: 1, html: r => r.dMes, xl: r => r.dMes }, { k: 'dc', l: 'Custo\nunitário', html: r => r.dc == null ? '' : rs2(r.dc).replace('R$\u00a0', ''), f: rs2 }, { k: 'dp', l: 'Preço\nunitário', html: r => r.dp == null ? '' : rs2(r.dp).replace('R$\u00a0', ''), f: rs2 },
+      cols: [pnCol, fam, { k: 'mi', l: 'Mês', t: 1, gl: 1, html: r => r.mes, xl: r => r.mes }, { k: 'c1', l: 'Custo\nunitário', f: rsF }, { k: 'preco', l: 'Preço\nunitário', f: rsF }, { k: 'perda', l: 'Perda', f: rsF, cls: 'bg-b' },
+        { k: 'sit', l: 'Situação', t: 1, gl: 1, val: r => SIT[r.sit][0], html: r => `<span class="nivel ${SIT[r.sit][2]}">${SIT[r.sit][0]}</span>` }, { k: 'dm', l: 'Mês', t: 1, html: r => r.dMes, xl: r => r.dMes }, { k: 'dc', l: 'Custo\nunitário', html: r => r.dc == null ? '' : rsF(r.dc), f: rsF }, { k: 'dp', l: 'Preço\nunitário', html: r => r.dp == null ? '' : rsF(r.dp), f: rsF },
         { k: 'nCrit', l: `Meses crítico\nde ${R.meses[0].mes.slice(0, 3).toLowerCase()} a ${R.meses.at(-1).mes.slice(0, 3).toLowerCase()}`, t: 1, gl: 1, html: r => tira(r) + `<b>${r.nCrit}</b>`, xl: r => r.linha.map((v, i) => v === 2 ? R.meses[i].mes : '').filter(Boolean).join(', ') }, { k: 'conf', l: 'O que conferir', t: 1, val: r => r.conf, html: r => esc(r.conf.split(':')[0]) }, ...VALIDA] });
   };
   $('#g', el).onclick = e => { const x = e.target.closest('[data-m]'); if (!x) return; const m = +x.dataset.m; S.crMeses = S.crMeses.length === 1 && S.crMeses[0] === m ? [] : [m]; pinta(); muda(); $(`#g [data-m="${m}"]`, el)?.focus({ preventScroll: true }); };
