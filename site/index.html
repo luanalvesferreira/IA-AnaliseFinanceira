@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Análise Financeira</title>
+<meta name="claude:search" content="Painel gerencial de custo por receita de peças, mês a mês, em português. A pessoa escolhe o mês em um gráfico de degraus, filtra famílias, compara períodos, busca um PN, vê planos de ação e exporta tabelas para Excel. Fundo claro, detalhes em carmim e verde, gráfico no topo, tabelas abaixo e botão de modo claro ou escuro. Dashboard, DRE por família, análise de mix, custo e preço.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,300..800&display=swap">
+<link rel="stylesheet" href="estilo-15.css">
+</head>
+<body>
+<script>try { if (localStorage.getItem('mix-betim-modo') === 'escuro') document.body.classList.add('escuro'); } catch {}</script>
+<a class="skip" href="#resumo" id="pular">Ir para o conteúdo</a>
+<div class="band" id="topo">
+  <div class="menu-topo"><header>
+    <a class="brand" href="#resumo">Análise Financeira</a>
+    <nav id="nav" aria-label="Telas"></nav>
+    <button type="button" id="tema"></button>
+  </header></div>
+  <div id="hero" tabindex="-1"><h1>Análise Financeira</h1><p class="lead">Lendo os dados dos 11 meses.</p></div>
+</div>
+<script>{
+  // Botão de tema: começa claro e guarda a escolha neste navegador.
+  const b = document.getElementById('tema');
+  const lua = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="currentColor"/>';
+  const sol = '<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+  const pinta = () => { const e = document.body.classList.contains('escuro'); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${e ? sol : lua}</svg>${e ? 'Modo claro' : 'Modo escuro'}`; };
+  b.onclick = () => { const e = document.body.classList.toggle('escuro'); try { localStorage.setItem('mix-betim-modo', e ? 'escuro' : 'claro'); } catch {} pinta(); };
+  pinta();
+}</script>
+<main id="view"></main>
+<footer>
+  <p>Fonte: planilhas internas. <span id="periodo"></span> <a href="#notas">Como os números são calculados</a></p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="js/inicio.js"></script>
+</body>
+</html>
