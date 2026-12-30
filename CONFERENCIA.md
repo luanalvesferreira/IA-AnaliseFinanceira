@@ -2,6 +2,8 @@
 
 Gerado por `ferramentas/atualizar.py`. Não edite à mão.
 
+Mix: Jan/26 a Nov/26. Custos: Set/26 a Nov/26.
+
 | Mês | PNs | Faturamento | Itens críticos | Impacto em Custos | Sem custo ou estima |
 |---|--:|--:|--:|--:|--:|
 | Jan/26 | 22.504 | R$ 189.902.036,95 | 233 | sem planilhas |  |
