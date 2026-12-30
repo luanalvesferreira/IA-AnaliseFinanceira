@@ -2,7 +2,7 @@
 
 Bases mensais e painel Análise Financeira (módulos Mix e Custos). O painel fica em https://luanalvesferreira.github.io/IA-AnaliseFinanceira/
 
-O repositório e o painel são públicos, com autorização da empresa. Tudo o que entra aqui fica visível para qualquer pessoa.
+O repositório e o painel são públicos. Tudo o que entra aqui fica visível para qualquer pessoa.
 
 ## Onde fica cada coisa
 
