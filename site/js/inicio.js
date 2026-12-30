@@ -8,7 +8,7 @@ import { notas } from './notas.js';
 
 const telas = {
   resumo: ['Resumo', mix.resumo, 0], analitico: ['Analítico', mix.analitico, 0], detalhe: ['Detalhe PN', mix.detalhe, 0], consulta: ['Consulta por PN', mix.consulta, 0],
-  comparar: ['Comparar períodos', mix.comparar, 0], 'top-pns': ['Top PNs', mix.top, 0], criticos: ['Histórico de Críticos', criticos, 0], 'plano-mix': ['Plano de Ação', mix.plano, 0],
+  comparar: ['Comparar períodos', mix.comparar, 0], 'top-pns': ['Top PNs', mix.top, 0], 'plano-mix': ['Plano de Ação', mix.plano, 0], criticos: ['Histórico de Críticos', criticos, 0],
   'custo-geral': ['Visão geral', custo.geral, 1], 'custo-pn': ['Custo por PN', custo.porPn, 1], 'plano-custo': ['Plano de Ação', custo.plano, 1],
   notas: ['Notas de cálculo', notas, 2],
 };
